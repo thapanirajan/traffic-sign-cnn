@@ -1,0 +1,16 @@
+# Ignore entire data folder (everything inside it)
+/data/
+
+# Frontend ignores
+/frontend/node_modules/
+/frontend/.env
+
+# Backend ignores
+/backend/.venv/
+/backend/.env
+/backend/__pycache__/
+/backend/**/*.pyc
+
+# (Optional) catch pycache anywhere
+__pycache__/
+*.pyc
