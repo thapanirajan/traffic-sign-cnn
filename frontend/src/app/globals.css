@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply text-white;
+    background:
+      radial-gradient(1200px 700px at 50% 0%, rgba(0, 200, 255, 0.22), transparent 58%),
+      radial-gradient(1000px 700px at 85% 30%, rgba(84, 98, 255, 0.16), transparent 62%),
+      radial-gradient(900px 700px at 15% 45%, rgba(0, 255, 209, 0.10), transparent 60%),
+      radial-gradient(900px 700px at 60% 85%, rgba(0, 200, 255, 0.08), transparent 60%),
+      linear-gradient(180deg, #030612 0%, #01040d 100%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl bg-white/10 backdrop-blur-xl;
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .glass-border {
+    @apply border border-white/15;
+  }
+
+  .glow-ring {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.12),
+      0 0 0 10px rgba(56, 189, 248, 0.08),
+      0 0 80px rgba(168, 85, 247, 0.20);
+  }
+
+  .hero-title {
+    @apply font-semibold tracking-tight;
+    background: linear-gradient(90deg, #18e0ff 0%, #67c6ff 35%, #8b5cff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow:
+      0 0 26px rgba(24, 224, 255, 0.22),
+      0 0 60px rgba(139, 92, 255, 0.12);
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold tracking-[0.22em] text-white/75;
+    box-shadow:
+      0 10px 40px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-3 rounded-full px-7 py-3 text-sm font-semibold text-slate-950;
+    background: linear-gradient(90deg, #00d4ff 0%, #6b7cff 60%, #8b5cff 100%);
+    box-shadow:
+      0 16px 40px rgba(0, 200, 255, 0.18),
+      0 22px 70px rgba(139, 92, 255, 0.14);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-3 rounded-full border border-white/10 bg-white/5 px-7 py-3 text-sm font-semibold text-white/85;
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.40),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+
+  .btn-primary:hover,
+  .btn-ghost:hover {
+    filter: brightness(1.06);
+  }
+
+  .panel-grid {
+    background:
+      radial-gradient(900px 420px at 50% 0%, rgba(0, 210, 255, 0.10), transparent 60%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .panel-grid::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border-radius: 18px;
+    opacity: 0.55;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(56, 189, 248, 0.14) 0,
+        rgba(56, 189, 248, 0.14) 1px,
+        transparent 1px,
+        transparent 56px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(56, 189, 248, 0.12) 0,
+        rgba(56, 189, 248, 0.12) 1px,
+        transparent 1px,
+        transparent 56px
+      );
+    mask-image: radial-gradient(closest-side, black 70%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .panel-grid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(900px 520px at 50% 40%, transparent 20%, rgba(0, 0, 0, 0.55) 70%);
+    pointer-events: none;
+  }
+
+  .corner-arc {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border: 2px solid rgba(0, 220, 255, 0.55);
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-radius: 999px;
+    filter: drop-shadow(0 0 18px rgba(0, 220, 255, 0.22));
+    pointer-events: none;
+  }
+
+  .corner-arc.tr {
+    top: 18px;
+    right: 18px;
+    transform: rotate(90deg);
+  }
+
+  .corner-arc.tl {
+    top: 18px;
+    left: 18px;
+  }
+}
